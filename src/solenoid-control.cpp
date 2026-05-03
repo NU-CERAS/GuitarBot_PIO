@@ -20,7 +20,7 @@ void solenoidOn(int pin, int stringIndex, Adafruit_MCP23X08 &mcp) {
     }
 
     // Activate the solenoid
-    mcp.digitalWrite(pin, HIGH);
+    digitalWrite(pin, HIGH);
     Serial.print("solenoid on! pin number: ");
     Serial.println(pin);
 
@@ -31,7 +31,7 @@ void solenoidOn(int pin, int stringIndex, Adafruit_MCP23X08 &mcp) {
 // Deactivates the solenoid on the specified pin for the given string
 void solenoidOff(int pin, int stringIndex, Adafruit_MCP23X08 &mcp) {
     // Deactivate the solenoid
-    mcp.digitalWrite(pin, LOW);
+    digitalWrite(pin, LOW);
     activeStringMaps[stringIndex] = false;
 
     if (pin == -1) {

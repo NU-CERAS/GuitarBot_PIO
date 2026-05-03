@@ -31,6 +31,7 @@ void setup() {
   // for (int i = 0; i < numMCPs; i++) {
   //     stringMCPs[i].begin_I2C(mcpAddresses[i]);
   // }
+  /*
   testMCPs[0].begin_I2C(0x20);
   testMCPs[1].begin_I2C(0xFF); // *dummy multiplexer
   testMCPs[2].begin_I2C(0xFF); // *dummy multiplexer
@@ -48,8 +49,12 @@ void setup() {
   }
   */
     // Initialize active solenoid maps
-  initializeActiveSolenoidMap(stringPinVecs[0], activeStringMaps[0], testMCPs[0]);
-  initializeActiveSolenoidMap(stringPinVecs[4], activeStringMaps[4], testMCPs[4]);
+  
+  //initializeActiveSolenoidMap(stringPinVecs[0], activeStringMaps[0], testMCPs[0]);
+  //initializeActiveSolenoidMap(stringPinVecs[4], activeStringMaps[4], testMCPs[4]);
+  pinMode(12, OUTPUT);
+  digitalWrite(12, LOW);
+  /*
   for (int i = 0; i < 16; i++){
     testMCPs[0].digitalWrite(i, LOW);
     testMCPs[4].digitalWrite(i, LOW);
@@ -58,6 +63,7 @@ void setup() {
   initializeServos(); //* initialize
 
   Serial.println("initialized mcps, solenoid maps, midi to pin assignment maps"); 
+  */
 }
 
 void loop() {
@@ -70,7 +76,7 @@ void loop() {
   
   readAndProcessMIDI();
 
-  updateServoHits();//* servo
+  //updateServoHits();//* servo
   
 //   Serial.println("Low E Size:" + String(string1MidiToPin.size()));
 //   Serial.println("A Size:" + String(string2MidiToPin.size()));

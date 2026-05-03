@@ -45,7 +45,7 @@ void processMIDIByChannel(byte type, byte channel, byte note, byte velocity, std
         Serial.println("Warning: MIDI note " + String(note) + " not found in MIDI-to-pin mapping for channel " + String(channel));
         return;
     }
-    int solenoidPin = midiToPinDict[note]; 
+    int solenoidPin = 12;//midiToPinDict[note]; 
 
     Serial.println("type:");
     Serial.println(type);
